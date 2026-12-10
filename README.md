@@ -1,52 +1,52 @@
 # ATOM RPG — Universal Weapon Mod Aligner & Framework (1.2.3 + Harmony)
 
-Ferramenta visual universal (Unity Editor) + Mod Runtime standalone (com **Harmony 2** embutido) para configurar acessórios de armas em **qualquer arma do ATOM RPG 1.2.3** — incluindo **Jogo Base (Vanilla)**, **DLC Plague Island** e **qualquer mod da Steam Workshop**.
+A universal visual tool (Unity Editor) and standalone runtime mod (with **Harmony 2** embedded) for configuring weapon attachments on **any weapon in ATOM RPG 1.2.3** — including the **base game (vanilla)**, the **Plague Island DLC**, and **any Steam Workshop mod**.
 
 ---
 
-## Recursos
+## Features
 
-1. **Universal (Vanilla + DLC + Qualquer Mod):**
-   - Descobre automaticamente todas as armas e todos os acessórios (`WeaponModProto`) presentes nos bundles do jogo base (`game_entities`, `game_res`), DLC (`dlc_island.bundle`) e qualquer AssetBundle de mod adicionado.
-   - Faz *merge* de sockets sem quebrar outros mods (funciona inclusive ao lado do `Phenomenon123Patch`, independente da ordem de carregamento).
-2. **Controle Individual de Acessórios por Arma (via Harmony):**
-   - Desligue acessórios específicos dentro de um grupo (ex.: manter a AK-47 no grupo `AssaultRifle`, mas permitir **apenas** uma mira específica no slot `Scope`).
-   - Modo **Grupo + Exceções** (desmarcar para bloquear / marcar acessórios de outros grupos para liberar cross-group) ou **Somente Marcados (Whitelist estrita)** com botão de 1 clique **"Só o Preview Atual"**.
-3. **Ajuste Fino (Offset) Individual por Acessório:**
-   - Permite ajustar `ΔPos / ΔRot / ×Esc` especificamente para um acessório (ex.: `sight8x` um pouco mais baixo que `Collimator_1`) visualmente na Scene View via gizmo `OFFSET_*` ou campos numéricos.
-4. **Malhas Masculina/Feminina + Malhas Escondidas (`hidden[]`):**
-   - Auto-offset para malha feminina (`GenderLink`) com opção de override manual.
-   - Seletor de malhas filhas da arma a esconder quando o slot está equipado (ex.: esconder mira de ferro ou coronha original).
-5. **Zero Recompilação para Editar Armas (JSON):**
-   - Exporte direto para `weapon_mods_config.json` (ou distribua múltiplos packs em `presets/*.json` ou `C:\Users\<usuario>\AppData\LocalLow\AtomTeam\Atom\Mods\weapon_mods_presets\*.json`).
-   - `0Harmony.dll` é embutido dentro de `UniversalWeaponModFramework.dll`, então aparece apenas **1 mod** no menu do jogo.
-
----
-
-## Estrutura do Projeto
-
-- `Runtime/` — Código C# do mod runtime (`UniversalWeaponModConfig.cs`, `UniversalWeaponModPatcher.cs`, `UniversalWeaponModHarmony.cs`, `ModEntryPoint.cs`).
-- `Editor/` — Janela do Unity Editor (`UniversalWeaponModAlignerWindow.cs`).
-- `Libs/0Harmony.dll` — Lib.Harmony 2.2.2 (`net472`), embutida automaticamente no build.
-- `build.ps1` — Script PowerShell para compilar `Release/UniversalWeaponModFramework.dll`.
-- `Release/` — Pasta pronta para copiar para `C:\Users\<usuario>\AppData\LocalLow\AtomTeam\Atom\Mods\UniversalWeaponModFramework\` ou publicar na Workshop.
+1. **Universal support (Vanilla + DLC + Any Mod):**
+   - Automatically discovers all weapons and attachments (`WeaponModProto`) found in the base game bundles (`game_entities`, `game_res`), the DLC (`dlc_island.bundle`), and any added mod AssetBundles.
+   - Merges sockets without breaking other mods (also works alongside `Phenomenon123Patch`, regardless of load order).
+2. **Per-Weapon Attachment Controls (via Harmony):**
+   - Disable specific attachments within a group (e.g., keep the AK-47 in the `AssaultRifle` group while allowing **only** a specific sight in the `Scope` slot).
+   - Choose **Group + Exceptions** mode (uncheck to block / check attachments from other groups to allow cross-group use) or **Selected Only (strict whitelist)**, with a one-click **"Current Preview Only"** button.
+3. **Per-Attachment Fine-Tuning (Offsets):**
+   - Visually adjust `ΔPos / ΔRot / ×Scale` for individual attachments (e.g., lower `sight8x` slightly compared to `Collimator_1`) in the Scene View using the `OFFSET_*` gizmo or numeric fields.
+4. **Male/Female Meshes + Hidden Meshes (`hidden[]`):**
+   - Automatic offset for the female mesh (`GenderLink`), with an optional manual override.
+   - Select child meshes of the weapon to hide when a slot is equipped (e.g., hide the iron sight or original stock).
+5. **Edit Weapon Configurations Without Recompiling (JSON):**
+   - Export directly to `weapon_mods_config.json` (or distribute multiple packs in `presets/*.json` or `C:\Users\<user>\AppData\LocalLow\AtomTeam\Atom\Mods\weapon_mods_presets\*.json`).
+   - `0Harmony.dll` is embedded in `UniversalWeaponModFramework.dll`, so only **one mod** appears in the game's mod menu.
 
 ---
 
-## Como Instalar o Aligner no Unity Modkit
+## Project Structure
 
-1. Copie as pastas `Runtime/` (sem `ModEntryPoint.cs` se já existir outro no projeto, ou crie um projeto Modkit novo limpo!) e `Editor/` para `Assets/UniversalWeaponModAligner/` no seu Unity Modkit (e `Libs/0Harmony.dll` para `Assets/Plugins/`).
-   - *Dica:* como `ModEntryPoint` está dentro do namespace `UniversalWeaponModFramework`, ele não conflita com outros scripts na compilação, mas para manter o projeto do `Phenomenon123Patch` separado, o ideal é usar um projeto Unity Modkit próprio para o Aligner (ou só copiar `UniversalWeaponModConfig.cs`, `UniversalWeaponModPatcher.cs` e `Editor/UniversalWeaponModAlignerWindow.cs` para o editor — eles nem precisam de `0Harmony.dll` no Unity Editor!).
-2. No Unity Editor, abra: **`Game -> Universal Weapon Mod Aligner`**.
-3. Aponte a pasta `AtomRPG_x64_Data`, adicione bundles de mods se quiser (ou clique em **Auto Workshop**) e clique em **Carregar Bundles & Abrir Preview 3D**.
-4. Configure os slots, filtros individuais e offsets, e clique em **Exportar JSON** apontando para `C:\Users\<usuario>\AppData\LocalLow\AtomTeam\Atom\Mods\UniversalWeaponModFramework\weapon_mods_config.json` (caminho padrão já pré-preenchido automaticamente!).
+- `Runtime/` — Runtime mod C# code (`UniversalWeaponModConfig.cs`, `UniversalWeaponModPatcher.cs`, `UniversalWeaponModHarmony.cs`, `ModEntryPoint.cs`).
+- `Editor/` — Unity Editor window (`UniversalWeaponModAlignerWindow.cs`).
+- `Libs/0Harmony.dll` — Lib.Harmony 2.2.2 (`net472`), automatically embedded in the build.
+- `build.ps1` — PowerShell script for compiling `Release/UniversalWeaponModFramework.dll`.
+- `Release/` — Output folder, ready to copy to `C:\Users\<user>\AppData\LocalLow\AtomTeam\Atom\Mods\UniversalWeaponModFramework\` or publish to the Workshop.
 
 ---
 
-## Como Compilar o Mod Standalone
+## Installing the Aligner in the Unity Modkit
 
-Execute no PowerShell:
+1. Copy the `Runtime/` folder (omit `ModEntryPoint.cs` if your project already has another one, or create a clean, new Modkit project) and the `Editor/` folder to `Assets/UniversalWeaponModAligner/` in your Unity Modkit. Also copy `Libs/0Harmony.dll` to `Assets/Plugins/`.
+   - *Tip:* `ModEntryPoint` is inside the `UniversalWeaponModFramework` namespace, so it won't conflict with other scripts during compilation. However, to keep the `Phenomenon123Patch` project separate, it's best to use a dedicated Unity Modkit project for the Aligner. Alternatively, copy only `UniversalWeaponModConfig.cs`, `UniversalWeaponModPatcher.cs`, and `Editor/UniversalWeaponModAlignerWindow.cs` into the project; these files don't require `0Harmony.dll` in the Unity Editor.
+2. In the Unity Editor, open **`Game -> Universal Weapon Mod Aligner`**.
+3. Select the `AtomRPG_x64_Data` folder, add mod bundles if desired (or click **Auto Workshop**), then click **Load Bundles & Open 3D Preview**.
+4. Configure the slots, individual filters, and offsets, then click **Export JSON** and choose `C:\Users\<user>\AppData\LocalLow\AtomTeam\Atom\Mods\UniversalWeaponModFramework\weapon_mods_config.json` (this path is pre-filled by default).
+
+---
+
+## Building the Standalone Mod
+
+Run in PowerShell:
 ```powershell
 .\build.ps1
 ```
-O arquivo pronto aparecerá em `Release\UniversalWeaponModFramework.dll` junto com `Release\weapon_mods_config.json`.
+The compiled file will be created at `Release\UniversalWeaponModFramework.dll`, alongside `Release\weapon_mods_config.json`.
